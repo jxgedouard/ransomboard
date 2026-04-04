@@ -2,11 +2,13 @@
   <div id="app">
     <h1>RansomBoard</h1>
     <StatsCards />
+    <RecentFeed />
   </div>
 </template>
 
 <script setup>
   import StatsCards from './components/StatsCards.vue'
+  import RecentFeed from './components/RecentFeed.vue'
 </script>
 
 <style>
