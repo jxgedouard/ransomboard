@@ -16,7 +16,7 @@
 ## Architecture
 ```
 [ransomwatch / GitHub]
-        ↓ JSON publics
+        ↓
 [Python fetcher]
         ↓
 [SQLite — ransomboard.db]
