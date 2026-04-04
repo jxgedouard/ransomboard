@@ -4,7 +4,7 @@
       <div class="logo">
         <span class="logo-dot"></span>
         <span class="logo-name">Ransom<span class="logo-highlight">Board</span></span>
-        <span class="version">v3.0</span>
+        <span class="version">v1.0</span>
       </div>
       <FilterBar @groupChanged="currentGroup = $event" />
     </header>
