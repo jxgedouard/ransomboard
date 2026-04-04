@@ -2,7 +2,9 @@
   <div id="app-container">
     <header class="main-header">
       <div class="logo">
-        <span class="stark-accent">RANSOM</span>BOARD <span class="version">v3.0</span>
+        <span class="logo-dot"></span>
+        <span class="logo-name">Ransom<span class="logo-highlight">Board</span></span>
+        <span class="version">v3.0</span>
       </div>
       <FilterBar @groupChanged="currentGroup = $event" />
     </header>
@@ -12,9 +14,10 @@
         <TimelineChart />
       </section>
       <div class="bottom-grid">
-        <GroupTable />
         <RecentFeed :selectedGroup="currentGroup" />
+        <GroupTable />
       </div>
+      <LexiquePanel />
     </main>
   </div>
 </template>
@@ -26,88 +29,119 @@ import RecentFeed from './components/RecentFeed.vue'
 import TimelineChart from './components/TimelineChart.vue'
 import FilterBar from './components/FilterBar.vue'
 import GroupTable from './components/GroupTable.vue'
+import LexiquePanel from './components/LexiquePanel.vue'
 
 const currentGroup = ref('')
 </script>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 
 :root {
-  --bg-dark: #080808;
-  --card-bg: rgba(15, 15, 15, 0.8);
-  --stark-red: #e62117;
-  --stark-gold: #f5af19;
-  --border-color: rgba(245, 175, 25, 0.2);
-  --text-main: #e0e0e0;
-  --text-dim: #707070;
-  --glow-red: 0 0 15px rgba(230, 33, 23, 0.4);
-  --glow-gold: 0 0 15px rgba(245, 175, 25, 0.3);
+  --bg-base: #0f172a;
+  --bg-surface: #1e293b;
+  --bg-elevated: #263348;
+  --border: #334155;
+  --border-subtle: rgba(51, 65, 85, 0.6);
+  --accent-blue: #3b82f6;
+  --accent-blue-dim: rgba(59, 130, 246, 0.15);
+  --accent-red: #ef4444;
+  --accent-red-dim: rgba(239, 68, 68, 0.12);
+  --accent-amber: #f59e0b;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #475569;
+  --font-mono: 'JetBrains Mono', monospace;
 }
 
-* {
+*, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-body {
-  background-color: var(--bg-dark);
-  color: var(--text-main);
+html, body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
   font-family: 'Inter', sans-serif;
-  overflow-x: hidden;
-  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%),
-              linear-gradient(90deg, rgba(255, 0, 0, 0.05), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.05));
-  background-size: 100% 4px, 3px 100%;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
 }
 
 #app-container {
   min-height: 100vh;
-  padding: 20px;
+  padding: 0 24px 32px;
+  background-color: var(--bg-base);
 }
 
 .main-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 15px 0;
-  border-bottom: 1px solid var(--stark-red);
-  box-shadow: 0 4px 20px -10px var(--stark-red);
-  margin-bottom: 30px;
+  padding: 20px 0 16px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 28px;
 }
 
 .logo {
-  font-weight: 900;
-  font-size: 1.5rem;
-  letter-spacing: 2px;
-  text-transform: uppercase;
+  font-weight: 700;
+  font-size: 1.125rem;
+  letter-spacing: 0.5px;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
-.stark-accent {
-  color: var(--stark-red);
+.logo-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-red);
+  box-shadow: 0 0 8px var(--accent-red);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.logo-name {
+  color: var(--text-primary);
+}
+
+.logo-highlight {
+  color: var(--accent-blue);
 }
 
 .version {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.7rem;
-  color: var(--stark-gold);
-  vertical-align: super;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  padding: 2px 6px;
+  border-radius: 4px;
 }
 
 .dashboard-content {
   display: flex;
   flex-direction: column;
-  gap: 25px;
+  gap: 20px;
+  width: 100%;
+}
+
+.chart-section {
+  width: 100%;
 }
 
 .bottom-grid {
   display: grid;
   grid-template-columns: 2fr 1fr;
-  gap: 25px;
+  gap: 20px;
   align-items: start;
-}
-
-.chart-section {
   width: 100%;
 }
 </style>

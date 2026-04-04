@@ -1,8 +1,8 @@
 <template>
   <div class="filter-container">
-    <label>THREAT_ACTOR:</label>
+    <label>Threat Actor</label>
     <select class="stark-select" @change="onGroupChange">
-      <option value="">ALL_NETWORKS</option>
+      <option value="">All groups</option>
       <option v-for="group in groups" :key="group.name" :value="group.name">
         {{ group.name }}
       </option>
@@ -34,31 +34,36 @@ onMounted(async () => {
 }
 
 label {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.7rem;
-  color: var(--text-dim);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-secondary);
 }
 
 .stark-select {
-  background: transparent;
-  color: white;
-  border: 1px solid var(--stark-red);
-  padding: 5px 15px;
-  font-family: 'JetBrains Mono', monospace;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-family: 'Inter', sans-serif;
   font-size: 0.8rem;
   outline: none;
-  transition: all 0.3s ease;
+  transition: border-color 0.2s, box-shadow 0.2s;
   cursor: pointer;
+  min-width: 160px;
 }
 
-.stark-select:hover,
+.stark-select:hover {
+  border-color: var(--accent-blue);
+}
+
 .stark-select:focus {
-  box-shadow: var(--glow-red);
-  background: rgba(230, 33, 23, 0.1);
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 3px var(--accent-blue-dim);
 }
 
 option {
-  background: #1a1a1a;
-  color: white;
+  background: var(--bg-surface);
+  color: var(--text-primary);
 }
 </style>

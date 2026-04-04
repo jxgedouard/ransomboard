@@ -1,11 +1,14 @@
 <template>
   <div class="table-wrapper">
-    <h2 class="section-title">THREAT ACTOR REPOSITORY</h2>
+    <div class="section-header">
+      <h2 class="section-title">Threat actors</h2>
+      <span class="row-count">{{ groups.length }} groups</span>
+    </div>
     <table class="stark-table">
       <thead>
         <tr>
-          <th>GROUP NAME</th>
-          <th>CONFIRMED POSTS</th>
+          <th>Group name</th>
+          <th>Victims</th>
         </tr>
       </thead>
       <tbody>
@@ -36,21 +39,35 @@ onMounted(async () => {
 
 <style scoped>
 .table-wrapper {
-  background: var(--card-bg);
-  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
   padding: 20px;
-  max-height: 500px;        
-  overflow-y: auto;         
+  max-height: 480px;
+  overflow-y: auto;
 }
 
 .table-wrapper::-webkit-scrollbar { width: 4px; }
-.table-wrapper::-webkit-scrollbar-thumb { background: var(--stark-red); }
+.table-wrapper::-webkit-scrollbar-track { background: transparent; }
+.table-wrapper::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+.table-wrapper::-webkit-scrollbar-thumb:hover { background: var(--accent-blue); }
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 16px;
+}
 
 .section-title {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.9rem;
-  color: var(--stark-gold);
-  margin-bottom: 20px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.row-count {
+  font-size: 0.72rem;
+  color: var(--text-muted);
 }
 
 .stark-table {
@@ -60,29 +77,38 @@ onMounted(async () => {
 
 th {
   text-align: left;
-  font-size: 0.7rem;
-  color: var(--text-dim);
-  padding: 10px;
-  border-bottom: 2px solid var(--stark-red);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
 }
 
 td {
-  padding: 15px 10px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-  font-size: 0.9rem;
+  padding: 11px 10px;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 0.85rem;
 }
 
-tr:hover {
-  background: rgba(245, 175, 25, 0.05);
+tbody tr:hover {
+  background: var(--bg-elevated);
   cursor: pointer;
 }
 
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
 .group-name {
-  font-weight: 700;
-  color: var(--stark-gold);
+  font-weight: 600;
+  color: var(--text-primary);
 }
 
 .post-count {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--text-secondary);
 }
 </style>

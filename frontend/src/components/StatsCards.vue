@@ -2,22 +2,22 @@
   <div v-if="stats" class="stats-grid">
     <div class="stat-card">
       <div class="card-corner"></div>
-      <h3>Total victimes</h3>
+      <h3>Total victims</h3>
       <p>{{ stats.total_posts }}</p>
     </div>
     <div class="stat-card">
       <div class="card-corner"></div>
-      <h3>Groupes actifs</h3>
+      <h3>Active groups</h3>
       <p>{{ stats.total_groups }}</p>
     </div>
     <div class="stat-card">
       <div class="card-corner"></div>
-      <h3>Groupe le plus actif</h3>
+      <h3>Most active group</h3>
       <p>{{ stats.most_activate_group }}</p>
     </div>
     <div class="stat-card">
       <div class="card-corner"></div>
-      <h3>Posts 30 derniers jours</h3>
+      <h3>Last 30 days</h3>
       <p>{{ stats.post_last_30_days }}</p>
     </div>
   </div>
@@ -38,47 +38,46 @@ onMounted(async () => {
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
+  gap: 16px;
 }
 
 .stat-card {
-  background: var(--card-bg);
-  border-left: 3px solid var(--stark-red);
-  padding: 20px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px 24px;
   position: relative;
-  transition: transform 0.3s ease;
-  overflow: hidden;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  transition: border-color 0.2s, background 0.2s;
 }
 
 .stat-card:hover {
-  transform: translateY(-5px);
-  background: rgba(30, 30, 30, 0.9);
+  border-color: var(--accent-blue);
+  background: var(--bg-elevated);
 }
 
 .card-corner {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 20px;
-  height: 20px;
-  border-top: 2px solid var(--stark-gold);
-  border-right: 2px solid var(--stark-gold);
+  display: none;
 }
 
 h3 {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  color: var(--text-dim);
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--text-muted);
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 0.08em;
+  margin-bottom: 12px;
 }
 
 p {
-  font-weight: 900;
+  font-weight: 700;
   font-size: 2rem;
-  color: white;
-  margin-top: 10px;
-  text-shadow: var(--glow-gold);
+  color: var(--text-primary);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
+
+.stat-card:first-child p { color: var(--accent-red); }
+.stat-card:nth-child(2) p { color: var(--accent-blue); }
+.stat-card:nth-child(3) p { color: var(--accent-amber); font-size: 1.4rem; }
+.stat-card:nth-child(4) p { color: var(--text-primary); }
 </style>
