@@ -7,13 +7,18 @@
 </template>
 
 <script setup>
-    import { ref, onMounted } from 'vue'
+    import { ref, onMounted, watch } from 'vue'
     import { fetchPosts } from '../api.js'
 
     const posts = ref([])
+    const props = defineProps({ selectedGroup: String})
+
+    watch(() => props.selectedGroup, async (newGroup) => {
+    posts.value = await fetchPosts(newGroup)
+    })
 
     onMounted(async () => {
-        posts.value = await fetchPosts()
+    posts.value = await fetchPosts(props.selectedGroup)
     })
 </script>
 

@@ -2,8 +2,10 @@
   <div id="app">
     <h1>RansomBoard</h1>
     <StatsCards />
-    <RecentFeed />
     <TimelineChart />
+    <FilterBar @groupChanged="currentGroup = $event" />
+    <RecentFeed :selectedGroup="currentGroup" />
+    <GroupTable /> 
   </div>
 </template>
 
@@ -11,6 +13,10 @@
   import StatsCards from './components/StatsCards.vue'
   import RecentFeed from './components/RecentFeed.vue'
   import TimelineChart from './components/TimelineChart.vue'
+  import FilterBar from './components/FilterBar.vue'
+  import GroupTable from './components/GroupTable.vue'
+  import { ref } from 'vue'
+  const currentGroup = ref('')
 </script>
 
 <style>
