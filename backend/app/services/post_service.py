@@ -1,4 +1,3 @@
-from flask import request
 import sqlite3
 
 def get_posts(group=None, limit=None):
