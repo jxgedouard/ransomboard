@@ -1,10 +1,12 @@
 <template>
   <div id="app">
     <h1>RansomBoard</h1>
+    <StatsCards />
   </div>
 </template>
 
 <script setup>
+  import StatsCards from './components/StatsCards.vue'
 </script>
 
 <style>
