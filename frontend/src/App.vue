@@ -3,12 +3,14 @@
     <h1>RansomBoard</h1>
     <StatsCards />
     <RecentFeed />
+    <TimelineChart />
   </div>
 </template>
 
 <script setup>
   import StatsCards from './components/StatsCards.vue'
   import RecentFeed from './components/RecentFeed.vue'
+  import TimelineChart from './components/TimelineChart.vue'
 </script>
 
 <style>
